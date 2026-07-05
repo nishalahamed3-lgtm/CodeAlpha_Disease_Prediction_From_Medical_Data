@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 Disease Prediction System</h1>
+        <p class="subtitle">Enter patient details to predict heart disease</p>
+
+        <form action="/predict" method="POST">
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" name="age" placeholder="Enter age" required>
+            </div>
+            <div class="form-group">
+                <label>Sex (1=Male, 0=Female)</label>
+                <input type="number" name="sex" min="0" max="1" required>
+            </div>
+            <div class="form-group">
+                <label>Chest Pain Type (0-3)</label>
+                <input type="number" name="cp" min="0" max="3" required>
+            </div>
+            <div class="form-group">
+                <label>Resting Blood Pressure</label>
+                <input type="number" name="trestbps" placeholder="e.g. 120" required>
+            </div>
+            <div class="form-group">
+                <label>Cholesterol</label>
+                <input type="number" name="chol" placeholder="e.g. 200" required>
+            </div>
+            <div class="form-group">
+                <label>Fasting Blood Sugar > 120mg (1=Yes, 0=No)</label>
+                <input type="number" name="fbs" min="0" max="1" required>
+            </div>
+            <div class="form-group">
+                <label>Max Heart Rate</label>
+                <input type="number" name="thalch" placeholder="e.g. 150" required>
+            </div>
+            <div class="form-group">
+                <label>Exercise Angina (1=Yes, 0=No)</label>
+                <input type="number" name="exang" min="0" max="1" required>
+            </div>
+
+            <button type="submit" class="btn">🔍 Predict</button>
+        </form>
+
+        {% if result %}
+        <div class="result {{ result_class }}">
+            <h2>{{ result }}</h2>
+            <p>{{ message }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
